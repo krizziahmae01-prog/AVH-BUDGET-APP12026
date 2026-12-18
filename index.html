@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVH 2026 ABP — Budget & Financial Intelligence | Global Officium</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+header{background:#020617;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:2px solid #f59e0b}
+header h1{font-size:18px;margin:0}header p{margin:0;color:#94a3b8;font-size:12px}
+select,input,button{padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff}
+button{background:#f59e0b;color:#111;font-weight:700;cursor:pointer;border:none}button.ghost{background:#334155;color:#fff}
+nav{display:flex;gap:6px;padding:10px 18px;flex-wrap:wrap;background:#111827;position:sticky;top:0;z-index:5}
+nav button{background:#1e293b;color:#cbd5e1}nav button.active{background:#f59e0b;color:#111}
+main{padding:16px 18px;max-width:1280px;margin:auto}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px}.kpi b{font-size:24px;color:#fbbf24}.kpi span{color:#94a3b8;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:auto;display:block}
+th,td{padding:8px;border-bottom:1px solid #334155;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#1e293b}
+tr.total td{font-weight:800;color:#fbbf24;border-top:2px solid #f59e0b;background:#0f172a}
+tr.total td:first-child{background:#0f172a}
+input.num{width:95px;text-align:right;background:#1e3a8a;border-color:#60a5fa}input.num:focus{outline:2px solid #f59e0b}
+.calc{color:#cbd5e1}.warn{color:#f87171;font-weight:700}.ok{color:#34d399;font-weight:700}.muted{color:#94a3b8;font-size:13px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#f59e0b;color:#111;font-weight:700;font-size:12px}
+/* LOGIN */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#1e3a8a,#0f172a 60%)}
+.login-card{width:100%;max-width:400px;background:#1e293b;border:1px solid #334155;border-top:4px solid #f59e0b;border-radius:16px;padding:28px}
+.login-card h1{font-size:20px;margin:0 0 4px}.login-card label{display:block;font-size:13px;color:#94a3b8;margin:14px 0 6px}
+.login-card input,.login-card select{width:100%;padding:11px}
+.login-card button{width:100%;padding:12px;margin-top:18px;font-size:15px}
+#loginError{color:#f87171;font-size:13px;min-height:18px;margin-top:10px}
+</style></head><body>
+
+<!-- LOGIN SCREEN -->
+<div id="login">
+ <div class="login-card">
+  <h1>GLOBAL OFFICIUM LIMITED INC.</h1>
+  <p class="muted">Corporate FP&amp;A • AVH 2026 ABP<br>Budget &amp; Financial Intelligence</p>
+  <label>Username</label>
+  <input id="loginUser" placeholder="admin" autocomplete="username">
+  <label>Password</label>
+  <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+  <label>Role</label>
+  <select id="loginRole"><option>Branch Manager</option><option>FP&A Analyst</option><option>Executive</option><option>FP&A Admin</option></select>
+  <button onclick="doLogin()">Login →</button>
+  <div id="loginError"></div>
+  <p class="muted">Demo: admin / avh2026</p>
+ </div>
+</div>
+
+<!-- BUDGET
